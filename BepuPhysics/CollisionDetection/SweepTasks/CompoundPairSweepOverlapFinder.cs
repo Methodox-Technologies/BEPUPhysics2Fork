@@ -32,7 +32,8 @@ namespace BepuPhysics.CollisionDetection.SweepTasks
                     offsetB, orientationB, velocityB, maximumT, out var sweep, out var min, out var max);
                 ref var childOverlaps = ref overlaps.GetOverlapsForChild(i);
                 childOverlaps.ChildIndex = i;
-                compoundB.FindLocalOverlaps<ChildOverlapsCollection>(min, max, sweep, maximumT, pool, shapes, Unsafe.AsPointer(ref childOverlaps));
+                //The sweep is the whole motion over maximumT already, not a velocity, so it is taken once.
+                compoundB.FindLocalOverlaps<ChildOverlapsCollection>(min, max, sweep, 1, pool, shapes, Unsafe.AsPointer(ref childOverlaps));
             }
         }
     }
